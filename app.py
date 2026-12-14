@@ -2,11 +2,11 @@ import streamlit as st
 import pandas as pd
 
 from modules.readability import analyze_text
-
 from modules.database import (
     init_database,
     save_analysis,
-    get_history
+    get_history,
+    clear_history
 )
 
 
@@ -258,7 +258,6 @@ elif page == "История анализов":
         csv = df.to_csv(
             index=False
         ).encode("utf-8-sig")
-
         st.download_button(
             "📥 Скачать результаты CSV",
             data=csv,
@@ -266,7 +265,12 @@ elif page == "История анализов":
             mime="text/csv"
         )
 
+        if st.button("🗑️ Очистить историю", type="primary"):
+            clear_history()
+            st.rerun()
+
     else:
+
 
         st.info("История анализов пока пуста.")
 
