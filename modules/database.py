@@ -60,12 +60,13 @@ def get_history():
     history = cursor.fetchall()
 
     connection.close()
+    
+
+
+    return history
     def clear_history():
     conn = sqlite3.connect("textruss.db")
     cursor = conn.cursor()
     cursor.execute("DELETE FROM analyses")
     conn.commit()
     conn.close()
-
-
-    return history
